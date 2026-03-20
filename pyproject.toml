@@ -1,0 +1,38 @@
+[project]
+name = "loom"
+version = "0.2.0"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.34",
+    "pydantic>=2.10",
+    "pydantic-settings>=2.7",
+    "structlog>=24.4",
+    "aiosqlite>=0.20",
+    "openai>=1.60",
+    "python-dotenv>=1.0",
+    "google-genai>=1.0",
+    "python-frontmatter>=1.1",
+    "sse-starlette>=2.0",
+    "mcp>=1.0",
+    "langfuse>=2.0",
+]
+
+[project.scripts]
+loom-server = "loom.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "httpx-sse>=0.4.3",
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
